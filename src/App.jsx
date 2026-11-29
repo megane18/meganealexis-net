@@ -1,134 +1,115 @@
 import React from 'react';
 import './App.css';
 
+const projects = [
+  {
+    name: 'SecureVault',
+    description: 'Post-quantum file encryption using hybrid cryptography.',
+    status: 'Live',
+    link: `${import.meta.env.BASE_URL}securevault/index.html`,
+    tech: ['Python', 'ML-KEM-768', 'CustomTkinter'],
+  },
+];
+
 export default function ProjectHub() {
-  const projects = [
-    {
-      name: "SecureVault",
-      description: "Post-quantum file encryption tool with hybrid cryptography",
-      status: "Live",
-      statusColor: "bg-green-400",
-      link: "/securevault",
-      tech: ["Python", "ML-KEM-768", "CustomTkinter"]
-    },
-    // Add future projects here
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-900 flex flex-col">
+    <div className="lab-app dark">
+      <div className="site">
 
-      {/* Header */}
-      <header className="px-6 py-4 border-b border-gray-800">
-        <div className="flex items-center gap-3">
-          <img
-            src="/ma.png"   
-            alt="Megane Alexis Logo"
-            className="h-8 w-8 object-contain"
-          />
-          <h1 className="text-xl font-medium text-white">Megane Alexis</h1>
-        </div>
-      </header>
+        {/* Header */}
+        <header>
+          <span className="brand">
+            <span className="brand-name">
+              megane-alexis <span>/ lab</span>
+            </span>
+          </span>
 
-      {/* Main Content */}
-      <main className="flex-1 px-6 py-16">
-        <div className="max-w-4xl mx-auto">
+          <nav aria-label="Main navigation">
+            <a href="https://meganealexis.com">
+              Portfolio
+            </a>
 
-          {/* Hero Section */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight">
-              Welcome to the Lab
-            </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              A collection of cybersecurity tools and projects built to solve real problems.
-            </p>
-          </div>
+            <a href="https://github.com/megane18">
+              GitHub
+            </a>
+          </nav>
+        </header>
 
-          {/* Projects Grid */}
-          <div className="space-y-6">
-            {projects.map((project, index) => (
+        {/* Main content */}
+        <main id="home">
+          <p className="sub">~/lab</p>
+
+          <h1>The Lab</h1>
+
+          <p className="intro">
+            A collection of cybersecurity tools and projects
+            I've been working on.
+          </p>
+
+          {/* Projects */}
+          <section
+            className="section"
+            aria-labelledby="projects-title"
+          >
+            <div className="section-head">
+              <h2 id="projects-title">Projects</h2>
+
+              <span aria-label={`${projects.length} projects`}>
+                {String(projects.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            {projects.map((project) => (
               <a
-                key={index}
+                className="project"
+                key={project.name}
                 href={project.link}
-                className="block bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-gray-600 transition-all duration-200 group"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                     <img src="/securevault-final-v1-512.png" alt="Logo" className="h-8 w-8 object-contain"></img>
-                    <h3 className="text-xl text-white font-medium mb-2 group-hover:text-gray-100">
-                      {project.name}
-                    </h3>
-                    <p className="text-gray-300 mb-4">
-                      {project.description}
-                    </p>
-                  </div>
+                <div>
+                  <h3>{project.name}</h3>
 
-                  <div className="flex items-center gap-2 bg-gray-900 px-3 py-1 rounded-full">
-                    <div
-                      className={`w-2 h-2 ${project.statusColor} rounded-full`}
-                    ></div>
-                    <span className="text-sm text-gray-300 font-medium">
-                      {project.status}
-                    </span>
-                  </div>
+                  <p className="description">
+                    {project.description}
+                  </p>
+
+                  <p className="tech">
+                    {project.tech.join(' · ')}
+                  </p>
                 </div>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech, i) => (
+                <div>
+                  <span className="status">
                     <span
-                      key={i}
-                      className="text-xs bg-gray-900 text-gray-400 px-2 py-1 rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                      className="dot"
+                      aria-hidden="true"
+                    />
+                    {project.status}
+                  </span>
+
+                  <span
+                    className="arrow"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
                 </div>
               </a>
             ))}
-          </div>
+          </section>
+        </main>
 
-          {/* Footer Links */}
-          <div className="mt-16 text-center space-y-4">
-            <div className="flex justify-center gap-6 text-sm">
+        {/* Footer */}
+        <footer>
+          <span>
+            © {new Date().getFullYear()} Megane Alexis
+          </span>
 
-              <a
-                href="https://meganealexis.com"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                Portfolio
-              </a>
+          <a href="https://linkedin.com/in/megane-alexis">
+            LinkedIn
+          </a>
+        </footer>
 
-              <span className="text-gray-600">•</span>
-
-              <a
-                href="https://linkedin.com/in/megane-alexis"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                LinkedIn
-              </a>
-
-              <span className="text-gray-600">•</span>
-
-              <a
-                href="https://github.com/megane18"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                GitHub
-              </a>
-
-            </div>
-          </div>
-
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="px-6 py-8 border-t border-gray-800">
-        <div className="max-w-4xl mx-auto text-center text-sm text-gray-400">
-          © 2025 Megane Alexis. All rights reserved.
-        </div>
-      </footer>
-
+      </div>
     </div>
   );
 }
