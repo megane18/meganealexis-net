@@ -42,8 +42,8 @@ body {
   padding: 30px 22px 56px;
 
   --line: #2e2c28;
-  --muted: #a39d92;
-  --accent: #cbb590;
+  --muted: #aaa499;
+  --accent: #7dd3c7;
 }
 
 /* Links */
@@ -215,7 +215,7 @@ p {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #cbb590;
+  background: var(--accent);
 }
 
 .arrow {
